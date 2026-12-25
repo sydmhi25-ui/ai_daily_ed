@@ -57,7 +57,8 @@ jobs:
           ADMIN_CHAT_ID: ${{ secrets.ADMIN_CHAT_ID }}
           AI_API_KEY: ${{ secrets.AI_API_KEY }}
           AI_MODEL: ${{ secrets.AI_MODEL }}
-
+          AI_HOST: ${{ vars.AI_HOST }}
+          
       - name: Save Memory to GitHub
         # Only commit when the file actually changed (the bot updates it
         # only when a new post was made).
