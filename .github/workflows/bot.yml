@@ -4,7 +4,7 @@ on:
   schedule:
     # Hourly: at minute 5 (5 minutes past the hour, every hour)
     # This is the daily bot — runs every hour.
-    - cron: "5 * * * *"
+    - cron: "5,35 * * * *"
   workflow_dispatch:
     inputs:
       mode:
