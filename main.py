@@ -524,21 +524,33 @@ def generate_engaging_post(news_list: list[dict], mode: str) -> tuple[Optional[s
 
     final_prompt = prompt_template.replace("{NEWS_DATA}", news_data)
 
-    client = Client(
-        host=AI_HOST,
-        headers={"Authorization": f"Bearer {AI_API_KEY}"},
-        timeout=AI_TIMEOUT,
-    )
-
+    api_url = f"{AI_HOST.rstrip('/')}/chat/completions"
+    api_headers = {
+        "Authorization": f"Bearer {AI_API_KEY}",
+        "Content-Type": "application/json",
+    }
+    api_payload = {
+        "model": AI_MODEL,
+        "messages": [{"role": "user", "content": final_prompt}],
+    }
+    
     last_error: Optional[Exception] = None
     for attempt in range(1, MAX_RETRIES + 1):
         try:
-            response = client.chat(
-                model=AI_MODEL,
-                messages=[{"role": "user", "content": final_prompt}],
-                options={"num_ctx": 16384},
+            resp = requests.post(
+                api_url,
+                headers=api_headers,
+                json=api_payload,
+                timeout=AI_TIMEOUT,
             )
-            raw_output = (response.get("message", {}) or {}).get("content", "") or ""
+            resp.raise_for_status()
+            data = resp.json()
+            raw_output = (
+                data.get("choices", [{}])[0]
+                .get("message", {})
+                .get("content", "")
+                or ""
+            )
             if not raw_output.strip():
                 raise ValueError("Empty model response")
 
