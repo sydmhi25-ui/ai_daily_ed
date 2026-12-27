@@ -662,7 +662,6 @@ def format_post_for_telegram(
         overflow = len(text) - TELEGRAM_MAX_LENGTH + 1  # +1 for the ellipsis
         body_html = body_html[: max(len(body_html) - overflow, 100)].rsplit(" ", 1)[0] + "…"
         text = f"<b>{title_html}</b>\n\n{body_html}"
-        text += f'\n\n<a href="{html.escape(chosen_link, quote=True)}">{label}</a>'
         # Last-resort hard truncate.
         if len(text) > TELEGRAM_MAX_LENGTH:
             text = text[: TELEGRAM_MAX_LENGTH - 1] + "…"
@@ -680,7 +679,7 @@ def send_to_telegram(text: str) -> bool:
         "chat_id": CHANNEL_ID,
         "text": text,
         "parse_mode": "HTML",
-        "disable_web_page_preview": False,
+        "disable_web_page_preview": True,
     }
 
     resp = request_with_retry("POST", url, data=payload)
