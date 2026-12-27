@@ -657,13 +657,6 @@ def format_post_for_telegram(
         log.warning("⚠️ No NEWS_ID from AI → using first candidate as fallback.")
         chosen_link = news_list[0]["link"]
 
-    source_name = next(
-        (n["source"] for n in news_list if n["link"] == chosen_link),
-        "",
-    )
-    label = f"📚 منبع خبر{' — ' + source_name if source_name else ''}"
-    text += f'\n\n<a href="{html.escape(chosen_link, quote=True)}">{label}</a>'
-
     # Defensive truncation under Telegram's 4096 char cap.
     if len(text) > TELEGRAM_MAX_LENGTH:
         overflow = len(text) - TELEGRAM_MAX_LENGTH + 1  # +1 for the ellipsis
